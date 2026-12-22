@@ -36,3 +36,97 @@ function downloadCSV(name,text){let a=document.createElement("a"),url=URL.create
 $("downloadTemplate").addEventListener("click",()=>downloadCSV("draws_template.csv","lottery_type,draw_no,draw_date,numbers,bonus_numbers\nロト6,1,2000-10-05,3 11 18 26 34 41,7"));
 $("clearData").addEventListener("click",()=>{if(confirm("このブラウザに保存された抽せん履歴・売り場データを削除しますか？")){draws=[];shops=[];save();$("drawStatus").textContent="保存データを削除しました。";renderStats();renderShops();}});
 fillKinds();updateCounts();renderShops();
+// KOKORO LOTTERY: 自動取得データの読み込み
+async function loadProviderLotteryData() {
+  const feeds = [
+    ["ロト7", "loto7.json", 7, 37],
+    ["ロト6", "loto6.json", 6, 43],
+    ["ミニロト", "miniloto.json", 5, 31],
+    ["ビンゴ5", "bingo5.json", 8, 40],
+    ["ナンバーズ3", "numbers3.json", 3, 9],
+    ["ナンバーズ4", "numbers4.json", 4, 9]
+  ];
+
+  const results = [];
+
+  for (const [kind, file, count, max] of feeds) {
+    try {
+      const response = await fetch(
+        `data/provider_raw/${file}`,
+        { cache: "no-store" }
+      );
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+
+      const records = await response.json();
+
+      if (!Array.isArray(records)) {
+        throw new Error("JSON形式が不正です");
+      }
+
+      let added = 0;
+
+      for (const row of records) {
+        const numbers = row.numbers;
+
+        if (
+          !Number.isInteger(Number(row.round)) ||
+          !Array.isArray(numbers) ||
+          numbers.length !== count ||
+          !numbers.every(n =>
+            Number.isInteger(n) && n >= 0 && n <= max
+          )
+        ) {
+          continue;
+        }
+
+        if (
+          !kind.startsWith("ナンバーズ") &&
+          new Set(numbers).size !== numbers.length
+        ) {
+          continue;
+        }
+
+        const drawNo = Number(row.round);
+
+        const exists = draws.some(d =>
+          d.lottery_type === kind &&
+          Number(d.draw_no) === drawNo
+        );
+
+        if (exists) continue;
+
+        draws.push({
+          lottery_type: kind,
+          draw_no: drawNo,
+          draw_date: row.date || "",
+          numbers: numbers.join(" "),
+          bonus_numbers: Array.isArray(row.bonus)
+            ? row.bonus.join(" ")
+            : "",
+          source: "community"
+        });
+
+        added++;
+      }
+
+      results.push(`${kind}: ${added}件追加`);
+    } catch (error) {
+      results.push(`${kind}: 読込失敗 (${error.message})`);
+    }
+  }
+
+  updateCounts();
+  renderStats();
+
+  if ($("drawStatus")) {
+    $("drawStatus").textContent =
+      "自動取得データの読み込み結果\n" + results.join("\n");
+  }
+
+  console.log("KOKORO LOTTERY データ読み込み:", results);
+}
+
+loadProviderLotteryData();
