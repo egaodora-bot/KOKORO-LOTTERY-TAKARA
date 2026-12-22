@@ -1,6 +1,73 @@
 {
-  "checked_at": null,
-  "status": "not_run",
-  "message": "Automatic official-source checking has not run yet.",
-  "sources": []
+  "checked_at": "2026-12-22T10:08:20+00:00",
+  "status": "source_check_complete_parser_pending",
+  "message": "Checked 6 official pages: 0 reachable; 0 contained result labels. No draw results were imported in this validation-only stage.",
+  "sources": [
+    {
+      "kind": "ロト7",
+      "url": "https://www.mizuhobank.co.jp/takarakuji/check/loto/loto7/index.html",
+      "reachable": false,
+      "http_status": 403,
+      "title": null,
+      "contains_result_terms": false,
+      "parser_state": "not_implemented_pending_structure_validation",
+      "records_imported": 0,
+      "message": "Fetch failed: HTTPError: 403 Client Error: Forbidden for url: https://www.mizuhobank.co.jp/takarakuji/check/loto/loto7/index.html"
+    },
+    {
+      "kind": "ロト6",
+      "url": "https://www.mizuhobank.co.jp/takarakuji/check/loto/loto6/index.html",
+      "reachable": false,
+      "http_status": 403,
+      "title": null,
+      "contains_result_terms": false,
+      "parser_state": "not_implemented_pending_structure_validation",
+      "records_imported": 0,
+      "message": "Fetch failed: HTTPError: 403 Client Error: Forbidden for url: https://www.mizuhobank.co.jp/takarakuji/check/loto/loto6/index.html"
+    },
+    {
+      "kind": "ミニロト",
+      "url": "https://www.mizuhobank.co.jp/takarakuji/check/loto/miniloto/index.html",
+      "reachable": false,
+      "http_status": 403,
+      "title": null,
+      "contains_result_terms": false,
+      "parser_state": "not_implemented_pending_structure_validation",
+      "records_imported": 0,
+      "message": "Fetch failed: HTTPError: 403 Client Error: Forbidden for url: https://www.mizuhobank.co.jp/takarakuji/check/loto/miniloto/index.html"
+    },
+    {
+      "kind": "ナンバーズ4",
+      "url": "https://www.mizuhobank.co.jp/takarakuji/check/number/number4/index.html",
+      "reachable": false,
+      "http_status": 403,
+      "title": null,
+      "contains_result_terms": false,
+      "parser_state": "not_implemented_pending_structure_validation",
+      "records_imported": 0,
+      "message": "Fetch failed: HTTPError: 403 Client Error: Forbidden for url: https://www.mizuhobank.co.jp/takarakuji/check/number/number4/index.html"
+    },
+    {
+      "kind": "ナンバーズ3",
+      "url": "https://www.mizuhobank.co.jp/takarakuji/check/number/number3/index.html",
+      "reachable": false,
+      "http_status": 403,
+      "title": null,
+      "contains_result_terms": false,
+      "parser_state": "not_implemented_pending_structure_validation",
+      "records_imported": 0,
+      "message": "Fetch failed: HTTPError: 403 Client Error: Forbidden for url: https://www.mizuhobank.co.jp/takarakuji/check/number/number3/index.html"
+    },
+    {
+      "kind": "ビンゴ5",
+      "url": "https://www.mizuhobank.co.jp/takarakuji/check/bingo/bingo5/index.html",
+      "reachable": false,
+      "http_status": 403,
+      "title": null,
+      "contains_result_terms": false,
+      "parser_state": "not_implemented_pending_structure_validation",
+      "records_imported": 0,
+      "message": "Fetch failed: HTTPError: 403 Client Error: Forbidden for url: https://www.mizuhobank.co.jp/takarakuji/check/bingo/bingo5/index.html"
+    }
+  ]
 }
