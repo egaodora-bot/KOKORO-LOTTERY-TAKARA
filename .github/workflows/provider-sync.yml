@@ -1,33 +1,40 @@
 name: KOKORO LOTTERY provider sync
+
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 12 * * *"
+    - cron: "0 12 * * *" # Daily at 21:00 JST
+
 permissions:
   contents: write
+
 concurrency:
   group: kokoro-provider-sync
   cancel-in-progress: false
+
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Fetch public JSON feeds and validate JSON
-        run: python scripts/fetch_provider_json.py
-      
-      - name: Commit provider snapshots
+
+      - name: Fetch public JSON feeds and write diagnostic report
+        run: python -u scripts/fetch_provider_json.py
+
+      - name: Commit provider snapshots and status report
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A data/
-          if ! git diff --cached --quiet; then
-            git commit -m "Update public lottery data snapshots"
-            git push
-          else
+          if git diff --cached --quiet; then
             echo "No data changes to commit."
+          else
+            git commit -m "Update provider lottery snapshots and status"
+            git push
           fi
-
