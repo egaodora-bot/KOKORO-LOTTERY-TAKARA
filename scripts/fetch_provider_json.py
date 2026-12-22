@@ -1,5 +1,8 @@
 """KOKORO LOTTERY public JSON feed checker.
-Stores third-party raw snapshots only; never labels them official.
+
+Fetches community-maintained public JSON snapshots.
+These are not official lottery-operator data and are not automatically
+merged into the application's verified draw history.
 """
 import json
 import time
@@ -9,31 +12,27 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "data" / "provider_raw"
-STATUS = ROOT / "data" / "provider_sync_status.json"
-BASE = "https://tk030-lotto.github.io/lotto-data-hub/data/"
+OUTPUT_DIR = ROOT / "data" / "provider_raw"
+STATUS_FILE = ROOT / "data" / "provider_sync_status.json"
+
+BASE_URL = "https://tk030-lotto.github.io/lotto-data-hub/data/"
 FEEDS = {
-    "loto6": BASE + "loto6.json",
-    "loto7": BASE + "loto7.json",
-    "miniloto": BASE + "miniloto.json",
-    "numbers3": BASE + "numbers3.json",
-    "numbers4": BASE + "numbers4.json",
-    "bingo5": BASE + "bingo5.json",
+    "loto6": BASE_URL + "loto6.json",
+    "loto7": BASE_URL + "loto7.json",
+    "miniloto": BASE_URL + "miniloto.json",
+    "numbers3": BASE_URL + "numbers3.json",
+    "numbers4": BASE_URL + "numbers4.json",
+    "bingo5": BASE_URL + "bingo5.json",
 }
 
-def fetch_one(name, url):
-    result = {"name": name, "url": url, "ok": False, "http_status": None,
-              "bytes": 0, "record_count": None, "error": None}
-    req = Request(url, headers={"User-Agent": "KOKORO-LOTTERY-data-check/1.0",
-                                "Accept": "application/json"})
-    try:
-        with urlopen(req, timeout=25) as response:
-            raw = response.read()
-            result["http_status"] = response.status
-        if not raw.strip():
-            raise ValueError("empty response")
-        data = json.loads(raw.decode("utf-8-sig"))
-        result["bytes"] = len(raw)
-        if isinstance(data, list):
-            result["record_count"] = len(data)
-        elif isinstance(data, dict):
+
+def count_records(data):
+    """Return a record count when the JSON has a recognizable structure."""
+    if isinstance(data, list):
+        return len(data)
+    if isinstance(data, dict):
+        for key in ("draws", "data", "results", "items"):
+            value = data.get(key)
+            if isinstance(value, list):
+                return len(value)
+    return None
