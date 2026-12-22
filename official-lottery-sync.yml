@@ -1,0 +1,45 @@
+name: Check official lottery results
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Runs daily at 12:00 UTC (21:00 JST). Official numeric-lottery results
+    # are generally published after the draw; this is a conservative daily check.
+    - cron: "0 12 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: official-lottery-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Check official result pages
+        run: python scripts/check_official_results.py
+
+      - name: Commit changed data/status
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/official_sync_status.json data/official_draws.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update official lottery result data"
+            git push
+          else
+            echo "No verified changes to publish."
+          fi
