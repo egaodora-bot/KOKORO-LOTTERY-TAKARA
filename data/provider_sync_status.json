@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-27T17:57:15+00:00",
+  "checked_at": "2026-12-28T22:16:52+00:00",
   "status": "complete",
   "source_type": "community-maintained public JSON; not an official operator source",
   "successful_feeds": 6,
@@ -11,8 +11,8 @@
       "url": "https://tk030-lotto.github.io/lotto-data-hub/data/loto6.json",
       "ok": true,
       "http_status": 200,
-      "bytes": 357456,
-      "record_count": 2166,
+      "bytes": 357621,
+      "record_count": 2167,
       "saved_file": "data/provider_raw/loto6.json",
       "error": null
     },
@@ -41,8 +41,8 @@
       "url": "https://tk030-lotto.github.io/lotto-data-hub/data/numbers3.json",
       "ok": true,
       "http_status": 200,
-      "bytes": 856175,
-      "record_count": 7144,
+      "bytes": 856295,
+      "record_count": 7145,
       "saved_file": "data/provider_raw/numbers3.json",
       "error": null
     },
@@ -51,8 +51,8 @@
       "url": "https://tk030-lotto.github.io/lotto-data-hub/data/numbers4.json",
       "ok": true,
       "http_status": 200,
-      "bytes": 920471,
-      "record_count": 7144,
+      "bytes": 920600,
+      "record_count": 7145,
       "saved_file": "data/provider_raw/numbers4.json",
       "error": null
     },
