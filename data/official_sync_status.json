@@ -1,5 +1,5 @@
 {
-  "checked_at": "2027-01-01T19:12:17+00:00",
+  "checked_at": "2027-01-02T17:39:28+00:00",
   "status": "source_check_complete_parser_pending",
   "message": "Checked 6 official pages: 0 reachable; 0 contained result labels. No draw results were imported in this validation-only stage.",
   "sources": [
